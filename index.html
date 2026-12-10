@@ -1814,14 +1814,34 @@ function readingComfortDrawSegment(a,t,e,i,r,o){if(t.x===e.x&&t.y===e.y)return;r
         event.target.value = '';
       };
 
-      function download(blob, name) {
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = name;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
+    
+      
+async function download(blob, name) {
+  if (window.FreeApp && name.endsWith('.webm')) {
+    try {
+      const saved = await window.FreeApp.saveFile(
+        name,
+        'video/webm',
+        blob
+      );
+
+      if (saved) {
+        toast('Recording saved to Downloads: ' + name);
+        return;
       }
+    } catch (error) {
+      console.error('Native save failed:', error);
+    }
+  }
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
 
       $('#files').onclick = () => {
         modal(
