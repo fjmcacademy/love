@@ -2096,10 +2096,10 @@ function readingComfortDrawSegment(a,t,e,i,r,o){if(t.x===e.x&&t.y===e.y)return;r
           if (timestamp - lastCompositeAt < COMPOSITE_INTERVAL) return;
           lastCompositeAt = timestamp;
 
-          const sx = canvas.width / Math.max(1, window.innerWidth);
-          const sy = canvas.height / Math.max(1, window.innerHeight);
           const stage = $('#stage');
           const stageRect = stage.getBoundingClientRect();
+          const sx = canvas.width / Math.max(1, stageRect.width);
+          const sy = canvas.height / Math.max(1, stageRect.height);
 
           ctx.fillStyle = '#0d0e11';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -2120,8 +2120,8 @@ function readingComfortDrawSegment(a,t,e,i,r,o){if(t.x===e.x&&t.y===e.y)return;r
               rect.left >= stageBounds.right
             ) return;
 
-            const x = rect.left * sx;
-            const y = rect.top * sy;
+            const x = (rect.left - stageRect.left) * sx;
+            const y = (rect.top - stageRect.top) * sy;
             const w = rect.width * sx;
             const h = rect.height * sy;
 
